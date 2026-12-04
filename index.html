@@ -13,6 +13,21 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FFC531'/%3E%3Cpath d='M25 75V51C25 35 32 29 44 29' stroke='%2314213D' stroke-width='11' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='66' cy='29' r='7' fill='%2314213D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="canonical" href="https://tabi.ph/">
+<link rel="alternate" hreflang="fil" href="https://tabi.ph/">
+<link rel="alternate" hreflang="en" href="https://tabi.ph/en/">
+<link rel="alternate" hreflang="x-default" href="https://tabi.ph/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoObject",
+ "name":"TABI: Gigisingin ka na, ihahatid ka pa",
+ "description":"Nakatulog ka sa biyahe at lumampas na naman? Sa 25 segundo, makikita mo kung paano ka gigisingin ng TABI bago ang babaan mo, kahit naka-lock ang phone, at ihahatid ka pa hanggang sa mismong stop.",
+ "thumbnailUrl":"https://tabi.ph/video/tabi-reel-poster.jpg",
+ "uploadDate":"2026-12-04T18:00:00+08:00",
+ "duration":"PT25S",
+ "contentUrl":"https://tabi.ph/video/tabi-reel.mp4",
+ "inLanguage":"fil",
+ "publisher":{"@type":"Organization","name":"TABI","url":"https://tabi.ph/"}}
+</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -29,7 +44,9 @@
       <a href="kuwento/">Kuwento</a>
       <a href="testers/">Testers</a>
       <a href="#tester">Maging tester</a>
+      <a href="panoorin/">Panoorin</a>
       <a href="privacy/">Privacy</a>
+      <span class="lang"><b>Filipino</b> | <a href="en/" hreflang="en" lang="en">English</a></span>
     </nav>
   </div>
     <div class="billboard"><div class="wrap"><span class="bb-tag">Bago</span><a id="bb-link" href="kuwento/#2026-11-12"><span id="bb-text">Kilala na ng Google ang TABI</span> <strong>Basahin →</strong></a></div></div>
@@ -48,9 +65,12 @@
           <span class="btn ghost" aria-disabled="true">Malapit na sa Google Play</span>
         </div>
       </div>
-      <div class="phones">
-        <img src="img/alarm.webp" alt="TABI final alarm screen: Tabi na lang po! Office Gate, 254 m pa" width="420" height="910">
-        <img src="img/hanapin.webp" alt="TABI Hanapin ang stop screen: an arrow and 86 m to the stop" width="420" height="910">
+      <div class="reel-side">
+        <div class="reel">
+          <video src="video/tabi-reel.mp4" poster="video/tabi-reel-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="TABI Reel, 25 segundo: gigisingin ka bago ang babaan at ihahatid hanggang sa mismong stop"></video>
+          <button class="snd" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>I-tap para may tunog</button>
+        </div>
+        <a class="reel-link" href="panoorin/">Panoorin at i-share →</a>
       </div>
     </div>
   </section>
@@ -114,6 +134,7 @@
   </div>
 </footer>
 <script src="bb.js"></script>
+<script src="reel.js"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab03f6d7e9174cfdb81362b89c117fd9"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

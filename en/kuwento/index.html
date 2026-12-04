@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The TABI story</title>
+<meta name="description" content="How TABI started, and every step since.">
+<link rel="canonical" href="https://tabi.ph/en/kuwento/">
+<link rel="alternate" hreflang="fil" href="https://tabi.ph/kuwento/">
+<link rel="alternate" hreflang="en" href="https://tabi.ph/en/kuwento/">
+<link rel="alternate" hreflang="x-default" href="https://tabi.ph/kuwento/">
+<meta name="theme-color" content="#14213D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#FFC531"/><path d="M25 75V51C25 35 32 29 44 29" stroke="#14213D" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="66" cy="29" r="7" fill="#14213D"/></svg>
+      TABI
+    </a>
+    <nav aria-label="Main"><a href="../#how">How it works</a><a href="../#features">Features</a><a href="./" aria-current="page">Our story</a><a href="../../testers/" hreflang="fil">Testers</a><a href="../#tester">Become a tester</a><a href="../../panoorin/" hreflang="fil">Watch</a><a href="../../privacy/">Privacy</a><span class="lang"><a href="../../kuwento/" hreflang="fil" lang="fil">Filipino</a> | <b>English</b></span></nav>
+  </div>
+    <div class="billboard"><div class="wrap"><span class="bb-tag">New</span><a id="bb-link" href="../../kuwento/#2026-11-12"><span id="bb-text" lang="fil">Kilala na ng Google ang TABI</span> <strong>Read →</strong></a></div></div>
+</header>
+
+<main class="doc">
+  <span class="pill" style="background:#FFF1C9;color:#6B4E00">THE TABI STORY</span>
+  <h1 style="margin-top:14px">How TABI started</h1>
+
+  <p>The GPS alarm isn't a new idea. Over almost ten years I used one or two apps like it. But the problems kept coming back: missing features, hard to use, and worst of all, there were still days I overshot and woke up far past my stop.</p>
+  <p>One day, while waiting at a hospital, a question came to me: <em>why not build a simple but dependable app, so commuters like me stop missing their stop, and can nap in peace knowing something will wake them?</em></p>
+  <p>That's how TABI began. Just a simple location alarm at first, until the idea kept growing.</p>
+
+  <div class="box" style="margin:26px 0">
+    <p style="margin:0 0 8px"><strong>Why TABI?</strong> It comes from <span lang="fil">"Dyan lang po sa tabi,"</span> what we tell the driver when it's time to get off: "just over there by the side, please." Easy to remember, and it explains itself.</p>
+    <p style="margin:0"><strong>The promise:</strong> <span lang="fil">Gigisingin ka na, ihahatid ka pa.</span> It wakes you up, then walks you there.</p>
+  </div>
+  <p class="meta">– Benjie, maker of TABI</p>
+
+  <h2 id="timeline">Every step so far</h2>
+  <p class="meta">Newest first. These updates are written in Filipino, as they appear on our <a href="https://www.facebook.com/profile.php?id=61596019177519">Facebook page</a>.</p>
+  <ol id="list" lang="fil" style="list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:14px"></ol>
+  <noscript><p>Turn on JavaScript to see the timeline.</p></noscript>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 TABI · <span lang="fil">Dyan lang po sa tabi.</span></div>
+    <div><a href="../">Home</a> · <a href="../../privacy/">Privacy</a> · <a href="mailto:hello@tabi.ph">hello@tabi.ph</a></div>
+  </div>
+</footer>
+<script src="../../bb.js"></script>
+<script>
+(function(){
+  var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fmt(d){var p=d.split('-');return M[+p[1]-1]+' '+(+p[2])+', '+p[0];}
+  (window.tabiUpdates || fetch('../../updates.json',{cache:'no-cache'}).then(function(r){return r.json();})).then(function(items){
+    var ol=document.getElementById('list');
+    items.forEach(function(u){
+      var li=document.createElement('li'); li.className='card'; li.id=u.date;
+      var d=document.createElement('div'); d.className='meta'; d.style.fontWeight='700'; d.textContent=fmt(u.date); d.lang='en';
+      var h=document.createElement('h3'); h.textContent=u.title; h.style.margin='4px 0 6px';
+      var p=document.createElement('p'); p.textContent=u.text; p.style.margin='0';
+      li.appendChild(d); li.appendChild(h); li.appendChild(p);
+      if(u.link){var a=document.createElement('a'); a.href=u.link; a.textContent='Read on Facebook →'; a.lang='en'; a.style.display='inline-block'; a.style.marginTop='8px'; a.style.fontWeight='700'; li.appendChild(a);}
+      ol.appendChild(li);
+    });
+    if(location.hash && window.tabiPlace) window.tabiPlace();
+  }).catch(function(){});
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ab03f6d7e9174cfdb81362b89c117fd9"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
