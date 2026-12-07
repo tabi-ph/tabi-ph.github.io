@@ -24,10 +24,10 @@
 
 <main class="doc">
   <h1>Privacy Policy</h1>
-  <p class="meta">TABI – Commuter Alarm (Android app <code>ph.tabi.app</code>) · Last updated: November 13, 2026</p>
+  <p class="meta">TABI – Commuter Alarm (Android app <code>ph.tabi.app</code>) · Last updated: December 7, 2026</p>
 
   <div class="box">
-    <p style="margin:0"><strong>Sa madaling salita:</strong> Ginagamit ng TABI ang lokasyon mo para tumunog ang alarm bago ang babaan mo, kahit sarado ang app. Nananatili ito sa phone mo. Hindi namin ito ibinebenta, hindi ginagamit sa ads, at walang account na kailangan.</p>
+    <p style="margin:0"><strong>Sa madaling salita:</strong> Ginagamit ng TABI ang lokasyon mo para tumunog ang alarm bago ang babaan mo, kahit sarado ang app. Nananatili ito sa phone mo. Kapag nag-search ka ng lugar, ang hinanap mo at ang tinatayang lugar lang ang ipinapadala para lumabas ang malalapit na resulta. Opsyonal ang trip report at ang pagpapadala ng trip log, at walang coordinates ang mga ito. Hindi namin ibinebenta ang data mo, hindi ginagamit sa ads, at walang account na kailangan.</p>
   </div>
 
   <h2>Who we are</h2>
@@ -37,7 +37,7 @@
   <p>TABI is an alarm that rings before you reach the stop you chose. To do that it needs your device's location, including <strong>in the background</strong> (while the app is closed or the phone is locked) during a trip you start. Before Android asks for background location, TABI explains why on its own screen.</p>
   <ul>
     <li>Location is used only while a trip is running, to measure your distance and speed to your stop and ring the alarms.</li>
-    <li>Your location and your trips are processed and stored <strong>on your phone</strong>. We do not receive them, and we do not sell them or use them for advertising.</li>
+    <li>Your location and your trips are processed and stored <strong>on your phone</strong>. We do not receive your GPS location, and we do not sell your data or use it for advertising. The only exception is place search: when you search, a rough area around you is sent so nearby results come first (see "Maps and place search").</li>
     <li>When the trip ends, TABI stops tracking.</li>
   </ul>
 
@@ -45,17 +45,25 @@
   <p>Your saved and recent stops (name and coordinates), your settings, and your alarm history (the last 30 trips: times, distances, speed and whether an alarm was tapped). You can delete them in the app at any time (Ayusin), or all at once by clearing the app's data or uninstalling it.</p>
 
   <h2>Maps and place search</h2>
-  <p>To show the map and to search for places, the app contacts these services, which receive the map area being viewed or the words you type, plus your IP address, as any website does. They do not receive your GPS trip.</p>
+  <p>To show the map and to search for places, the app contacts these services. Like any website, they also receive your IP address. They never receive your GPS trip.</p>
   <ul>
-    <li>Map tiles: OpenFreeMap (OpenStreetMap data).</li>
-    <li>Place search: Photon (OpenStreetMap data).</li>
+    <li>Map tiles: OpenFreeMap (OpenStreetMap data) receives the map area on your screen.</li>
+    <li>Place search: Photon by komoot (OpenStreetMap data) receives the words you type and a rough area around you, rounded to about 1 km, so nearby results come first. Search covers the Philippines for now. If Photon doesn't answer, the same search goes to Nominatim (OpenStreetMap), with a wider area of about 25 km.</li>
+    <li>Short Google Maps links: if you share or paste a short link (maps.app.goo.gl) into TABI, the app opens that link once to read the place's coordinates. Google receives only the link itself.</li>
   </ul>
 
-  <h2>Sharing a stop</h2>
+  <h2>Sharing and receiving a stop</h2>
   <p>If you choose to share a stop, TABI hands its name, coordinates and a map link to the app you pick (for example Messenger or Viber). Nothing is shared unless you tap Share.</p>
+  <p>When you share a place to TABI, or copy one (coordinates or a map link) and open TABI, the app reads that text on your phone to find the location and asks you to check it on the map before saving it. The text is not sent to us.</p>
+
+  <h2>Sending a trip log (Ipadala sa TABI)</h2>
+  <p>Each trip in your alarm history has an "Ipadala sa TABI" button. If you tap it, TABI hands that trip's log to the app you pick (for example Messenger or email) so you can send it to us. The log contains stop names, times, distances and how the alarms rang. It has <strong>no coordinates</strong>. The app shows this note under the button: <em>"Ipapadala mo ang log ng biyaheng ito: pangalan ng stop, oras, layo, at kung paano tumunog ang alarm. Walang coordinates. Gagamitin lang ito para ayusin ang TABI."</em> You see the full text before sending. Because it arrives through your own account in that app, we can tell who sent it. We use these logs only to fix and improve TABI (and, during testing, to count testers' trips), and we keep them no longer than needed for that. To have logs you sent deleted, email <a href="mailto:privacy@tabi.ph">privacy@tabi.ph</a>. The app you send it through handles the message under its own privacy policy.</p>
 
   <h2>Optional trip report</h2>
-  <p>A future version may offer an optional trip report to help us improve alarm timing. It is <strong>off unless you choose to send it</strong>. If you do, it contains alarm timings, distances to the stop, speed, the trip outcome, your answer to "Tama ba ang timing?", battery level, phone model and Android version. It never contains your coordinates, stop names, name, email or exact trip time, and it is not linked to your identity. We will update this policy and the Play Store data safety section before it is released.</p>
+  <p>After a trip, TABI may ask "Tama ba ang timing?" and offer to send an anonymous trip report that helps us improve the alarms. Nothing is sent unless you tap "Ipadala ang ulat", or you turn on "Awtomatikong ipadala ang ulat ng trip" (off by default; you can turn it off at any time).</p>
+  <p>A report contains: the app version; your phone's brand, model and Android version; the travel mode and wake-up distance; how far from your stop each alarm rang, your speed then, and how it was stopped; how close you got to the stop and how "Nandito ka na!" was decided; trip length in minutes; battery level and battery use, screen-on and map minutes, and whether the phone was charging; alarm volume, how long the alarms rang, and whether Bluetooth or wired audio was connected (never the device's name); whether settings such as battery saving or Do Not Disturb were on; how Hanapin ang stop guided you; and your Maaga / Tama / Huli answer.</p>
+  <p>A report <strong>never</strong> contains your location coordinates, stop names, route, the time of day of your trip, your name, account, email, phone number, or any device identifier. Each report carries a scrambled code that only lets us count the same trip once if it is sent twice. It can't be traced back to you or to your trip's time.</p>
+  <p>Reports are sent over an encrypted connection to a Google Sheet on TABI's own Google account (Google runs it as our service provider). We use them only to improve TABI's alarms, and we never sell or share them. Because reports can't be linked to you, we can't find or delete one person's reports. All reports are deleted after 24 months.</p>
 
   <h2>Payments</h2>
   <p>TABI is free today. If an optional Premium is offered later, payments are handled by Google Play; we do not receive your card details. We will update this policy before payments start.</p>
@@ -70,7 +78,7 @@
   <p>TABI is not directed at children under 13 and does not knowingly collect their information.</p>
 
   <h2>Your rights</h2>
-  <p>Under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173) you have rights over your personal data, including to be informed, to access, to correct and to have it erased. Because TABI keeps your data on your phone, you can exercise most of these yourself in the app. For anything else, email <a href="mailto:privacy@tabi.ph">privacy@tabi.ph</a>.</p>
+  <p>Under the Philippine Data Privacy Act of 2012 (Republic Act No. 10173) you have rights over your personal data, including to be informed, to access, to correct and to have it erased. Because TABI keeps your data on your phone, you can exercise most of these yourself in the app. Trip logs you sent us can be deleted on request; anonymous trip reports can't be linked to you (see above). For anything else, email <a href="mailto:privacy@tabi.ph">privacy@tabi.ph</a>.</p>
 
   <h2>Changes</h2>
   <p>If we change how TABI handles data, we will update this page and the date above, and tell users in the app or on our Facebook page when the change matters.</p>
