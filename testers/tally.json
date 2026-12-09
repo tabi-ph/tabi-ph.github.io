@@ -1,9 +1,28 @@
 {
-  "updated": "2026-11-26",
+  "updated": "2026-12-09",
+  "updatedText": "final · Dis 9, 8 PM",
   "group": "STI Global Students · Wave 1",
-  "testDates": "Nob 25 – Dis 8, 2026",
+  "testDates": "Nob 25 – Dis 9, 2026",
   "top": [
-    { "nick": "Carl", "points": 8, "trips": 2 },
-    { "nick": "Joules", "points": 7, "trips": 2 }
+    {
+      "nick": "Joules",
+      "points": 78,
+      "trips": 20
+    },
+    {
+      "nick": "Carl",
+      "points": 69,
+      "trips": 16
+    },
+    {
+      "nick": "Josh",
+      "points": 68,
+      "trips": 15
+    },
+    {
+      "nick": "Neil",
+      "points": 45,
+      "trips": 11
+    }
   ]
 }

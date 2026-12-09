@@ -46,16 +46,16 @@
 
   <div class="box" style="margin:22px 0">
     <p style="margin:0 0 6px"><strong id="grp">STI Global Students · Wave 1</strong></p>
-    <p style="margin:0">14-day test sa Google Play: <strong id="dates">Nob 25 – Dis 8, 2026</strong>. Salamat sa pagsama sa biyahe!</p>
+    <p style="margin:0">14-day test sa Google Play: <strong id="dates">Nob 25 – Dis 9, 2026</strong>. Salamat sa pagsama sa biyahe!</p>
+    <p style="margin:8px 0 0"><strong>Tapos na ang test.</strong> Sarado na ang puntos noong Dis 9, 8 PM, at final na ang Tally board sa ibaba. Hanggang Biyernes, Dis 11, pa para maisama sa Founding Testers: kahit isang trip log o ang final feedback form.</p>
   </div>
 
   <h2 id="tally">Tally board</h2>
-  <p class="meta">Top 10 sa puntos · nickname lang, ng mga pumayag na ipakita · <span id="upd">ina-update linggu-linggo</span></p>
+  <p class="meta">Top 10 sa puntos · nickname lang, ng mga pumayag na ipakita · <span id="upd">final</span></p>
   <ol class="tb" id="board"></ol>
   <noscript><p>Buksan ang JavaScript para makita ang Tally board.</p></noscript>
 
-  <p style="margin-top:18px"><a class="cta" href="https://script.google.com/macros/s/AKfycbwzhIsEUo29F_Yujo0425NaTv-6qDkUonoImt-aBYnoqvP2q7rR_zKXknPTj-P_Uw1s/exec">Tingnan ang puntos ko →</a></p>
-  <p class="meta">Ilagay ang tester # mo at ang huling 4 na numero ng phone mo. Ikaw lang ang makakakita ng sarili mong puntos.</p>
+  <p class="meta">Kasama na ang +10 para sa final feedback form. Ang Top 5 ay may espesyal na premyo mula sa TABI.</p>
 
   <h2 id="puntos">Paano nakukuha ang puntos</h2>
   <table class="rules">
@@ -87,7 +87,8 @@
 (function(){
   /* Board data: the scoring sheet's "Tally board" tab, published as CSV (File > Share > Publish to web >
      Tally board > CSV), so the page updates by itself after each scoring. tally.json is the fallback. */
-  var TALLY_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQcEFBVCploXxmmPerOo4B1D6CqI3Hl1xDgIKjShTzedG4qAXYj6B3zNys34ia_iHUI-Mxd9ksMxMdo/pub?gid=696373973&single=true&output=csv';
+  /* Dec 9: test closed, points final. The live sheet link is switched off so later scoring can't change the board; tally.json holds the final result. */
+  var TALLY_CSV = '';
   var M=['Ene','Peb','Mar','Abr','May','Hun','Hul','Ago','Set','Okt','Nob','Dis'];
   var EN={Jan:'Ene',Feb:'Peb',Mar:'Mar',Apr:'Abr',May:'May',Jun:'Hun',Jul:'Hul',Aug:'Ago',Sep:'Set',Oct:'Okt',Nov:'Nob',Dec:'Dis'};
   function fmt(d){var p=d.split('-');return M[+p[1]-1]+' '+(+p[2])+', '+p[0];}
@@ -132,7 +133,7 @@
       var sm=document.createElement('small'); sm.textContent='PUNTOS'; pt.appendChild(sm);
       li.appendChild(rk); li.appendChild(nm); li.appendChild(pt); ol.appendChild(li);
     });
-    if(top.length<5){ var h=document.createElement('li'); h.className='empty'; h.textContent='Bukas pa ang Top 5! Bawat trip log ay may puntos.'; ol.appendChild(h); }
+    if(top.length<5){ var h=document.createElement('li'); h.className='empty'; h.textContent='Sarado na ang puntos. Walang nakakuha ng ika-5 puwesto.'; ol.appendChild(h); }
     if(location.hash && window.tabiPlace) window.tabiPlace();
   }
   var base = fromJson().catch(function(){ return {}; });
