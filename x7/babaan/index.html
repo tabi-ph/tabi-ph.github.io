@@ -6,6 +6,10 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TABI Babaan Check</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#14213D">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 :root{--navy:#14213D;--navy2:#1E2D4F;--yellow:#FFC531;--cream:#F5F2EA;--muted:#B8C0D0;--green:#7FD6A6}
@@ -256,6 +260,7 @@ $('exportBtn').onclick=()=>{
  copyText(txt,'Nakopya na');
 };
 render();
+try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js');}catch(e){}
 </script>
 </body>
 </html>
