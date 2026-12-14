@@ -106,8 +106,11 @@ const DATA=[["p0001","Lung Center of the Philippines","hospital","Quezon City","
 const KCOL={babaan:'#E5484D',entrance:'#3E63DD',terminal:'#F76B15',station:'#8E4EC6'};
 const TYPE={mall:'Mall',hospital:'Hospital',terminal:'Terminal',college:'College',university:'University',rail:'Rail',business_park:'Business park'};
 const AREA={C:'Cavite',M:'Metro Manila',X:'Check (border)',O:'Iba pa'};
-let st={pick:{},visit:{},note:{}};
+let st={pick:{},visit:{},gv:{},note:{}};
 try{const s=JSON.parse(localStorage.getItem('tabiBabaanCheck')||'null');if(s)st=Object.assign(st,s);}catch(e){}
+if(!st.gv)st.gv={};
+function gvCount(id){const o=st.gv[id]||{};return Object.keys(o).filter(k=>o[k]).length;}
+function gvList(p){const o=st.gv[p[0]]||{};return Object.keys(o).filter(k=>o[k]).sort((a,b)=>(a==='c'?-1:+a)-(b==='c'?-1:+b)).map(k=>k==='c'?'gitna':'#'+(+k+1)).join(', ');}
 function save(){try{localStorage.setItem('tabiBabaanCheck',JSON.stringify(st));}catch(e){}}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',1600);}
 function dist(a,b,c,d){const R=6371000,r=Math.PI/180,dp=(c-a)*r,dl=(d-b)*r;const h=Math.sin(dp/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(dl/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
@@ -134,14 +137,14 @@ function render(){
   const n=document.createElement('div');n.className='nm';n.textContent=p[1];
   const mt=document.createElement('div');mt.className='meta';
   const b=document.createElement('span');b.className='badge';b.textContent=TYPE[p[2]]||p[2];mt.appendChild(b);
-  if(st.visit[p[0]]){const v=document.createElement('span');v.className='badge v';v.textContent='✓ visited';mt.appendChild(v);}
+  {const n=gvCount(p[0]);if(n||st.visit[p[0]]){const v=document.createElement('span');v.className='badge v';v.textContent=n?(p[8].length?'✓ '+n+'/'+p[8].length+' gate':'✓ visited'):'✓ visited (walang gate)';mt.appendChild(v);}}
   mt.appendChild(document.createTextNode((p[3]||AREA[p[4]])+' · '+p[8].length+' gate'+(p[8].length===1?'':'s')+(me?' · '+fmt(dist(me.lat,me.lon,p[5],p[6])):'')));
   m.appendChild(n);m.appendChild(mt);
   const s=document.createElement('button');s.className='star'+(st.pick[p[0]]?' on':'');s.textContent='★';s.setAttribute('aria-label','Pick');
   s.onclick=e=>{e.stopPropagation();togglePick(p[0]);render();};
   it.appendChild(m);it.appendChild(s);it.onclick=()=>openPlace(p);L.appendChild(it);});
- const np=Object.keys(st.pick).filter(k=>st.pick[k]).length,nv=Object.keys(st.visit).filter(k=>st.visit[k]).length;
- $('pickInfo').textContent=np+' picked · '+nv+' visited';
+ const np=Object.keys(st.pick).filter(k=>st.pick[k]).length,ng=Object.keys(st.gv).reduce((s,k)=>s+gvCount(k),0),npv=Object.keys(st.gv).filter(k=>gvCount(k)).length;
+ $('pickInfo').textContent=np+' picked · '+ng+' gate visited ('+npv+' lugar)';
 }
 function togglePick(id){st.pick[id]=!st.pick[id];save();}
 let map=null,mapReady=false,cur=null,pending=null,popup=null;
@@ -172,7 +175,7 @@ function openPlace(p){
  $('dName').textContent=p[1];$('dMeta').textContent=(TYPE[p[2]]||p[2])+' · '+(p[3]||AREA[p[4]])+' · '+p[0];
  $('dStar').className='star'+(st.pick[p[0]]?' on':'');
  $('navBtn').href='https://www.google.com/maps/dir/?api=1&destination='+p[5]+','+p[6];
- $('visitBtn').textContent=st.visit[p[0]]?'✓ Na-visit (i-undo)':'Markahan: na-visit';$('visitBtn').className='btn'+(st.visit[p[0]]?' g':'');
+ updVisitBtn();
  $('note').value=st.note[p[0]]||'';
  if(typeof maplibregl==='undefined'){$('map').textContent='Hindi ma-load ang mapa (walang internet?). Gumagana pa rin ang listahan at mga link.';drawGates();drawMe();return;}
  if(!map)initMap();
@@ -191,17 +194,23 @@ function showPlace(p){
  drawMe();drawTarget();
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function updVisitBtn(){const p=cur,b=$('visitBtn');if(!p)return;
+ if(p[8].length&&tgt===null){b.textContent='Markahan: na-visit (pumili muna ng gate)';b.className='btn';return;}
+ const k=p[8].length?String(tgt):'c',on=!!(st.gv[p[0]]&&st.gv[p[0]][k]),lab=p[8].length?' #'+(tgt+1):'';
+ b.textContent=on?'✓ Na-visit'+lab+' (i-undo)':'Markahan: na-visit'+lab;b.className='btn'+(on?' g':'');}
 function drawGates(){
  const p=cur,G=$('gates');G.textContent='';
- if(!p[8].length){G.textContent='Walang candidate gate sa OSM para dito. Sukatin ang tamang babaan gamit ang Mapper.';return;}
+ if(!p[8].length){G.textContent='Walang candidate gate sa OSM para dito. Sukatin ang tamang babaan gamit ang Mapper.';updVisitBtn();return;}
  p[8].forEach((g,i)=>{const r=document.createElement('div');r.className='gate';
   const d=document.createElement('span');d.className='dot';d.style.background=KCOL[g[1]]||'#E5484D';
   const t=document.createElement('div');t.className='gl';t.textContent=(i+1)+'. '+(g[0]||'(walang pangalan)');
+  if(st.gv[p[0]]&&st.gv[p[0]][String(i)]){const vv=document.createElement('span');vv.textContent=' ✓ na-visit';vv.style.color='#3BA55C';vv.style.fontWeight='700';t.appendChild(vv);}
   const sm=document.createElement('small');sm.textContent=g[1]+' · '+fmt(dist(p[5],p[6],g[2],g[3]))+' mula gitna'+(me?' · '+fmt(dist(me.lat,me.lon,g[2],g[3]))+' mula sa iyo':'');t.appendChild(sm);
   const a=document.createElement('a');a.href='https://www.google.com/maps/dir/?api=1&destination='+g[2]+','+g[3];a.target='_blank';a.rel='noopener';a.textContent='Pumunta ›';
   if(tgt===i)r.className='gate sel';
   r.onclick=e=>{if(e.target===a)return;tgt=(tgt===i?null:i);lastFit=0;drawGates();drawTarget();if(map&&mapReady){if(me&&tgt!==null)onMove();else map.easeTo({center:[g[3],g[2]],zoom:18});}};
   r.appendChild(d);r.appendChild(t);r.appendChild(a);G.appendChild(r);});
+ updVisitBtn();
 }
 function drawMe(){
  if(!cur)return;
@@ -215,7 +224,9 @@ $('onlyPick').onclick=()=>{onlyPick=!onlyPick;$('onlyPick').classList.toggle('on
 $('near').onclick=()=>{nearSort=!nearSort;$('near').classList.toggle('on',nearSort);if(nearSort&&!me)getLoc(render);else render();};
 $('backBtn').onclick=()=>{setLive(false);tgt=null;$('detail').classList.remove('open');render();};
 $('dStar').onclick=()=>{togglePick(cur[0]);$('dStar').className='star'+(st.pick[cur[0]]?' on':'');};
-$('visitBtn').onclick=()=>{st.visit[cur[0]]=!st.visit[cur[0]];save();openPlace(cur);};
+$('visitBtn').onclick=()=>{const p=cur;if(!p)return;
+ if(p[8].length&&tgt===null){toast('I-tap muna sa listahan ang gate na pinuntahan mo');return;}
+ const k=p[8].length?String(tgt):'c';st.gv[p[0]]=st.gv[p[0]]||{};st.gv[p[0]][k]=!st.gv[p[0]][k];delete st.visit[p[0]];save();drawGates();};
 $('note').oninput=()=>{st.note[cur[0]]=$('note').value;save();};
 let watchId=null,tgt=null,lastFit=0,wake=null;
 function setLive(on){
@@ -256,7 +267,7 @@ $('mapperBtn').onclick=()=>{if(!cur)return;
  copyText(txt,'Nakopya: '+txt);};
 $('exportBtn').onclick=()=>{
  const ids=DATA.filter(p=>st.pick[p[0]]);
- const txt='TABI Babaan Check picks ('+ids.length+')\n'+ids.map(p=>p[0]+' · '+p[1]+' · '+(TYPE[p[2]]||p[2])+(st.visit[p[0]]?' · visited':'')+(st.note[p[0]]?' · tala: '+st.note[p[0]].replace(/\n/g,' '):'')).join('\n');
+ const txt='TABI Babaan Check picks ('+ids.length+')\n'+ids.map(p=>p[0]+' · '+p[1]+' · '+(TYPE[p[2]]||p[2])+(gvList(p)?' · visited: '+gvList(p):(st.visit[p[0]]?' · visited (walang gate)':''))+(st.note[p[0]]?' · tala: '+st.note[p[0]].replace(/\n/g,' '):'')).join('\n');
  copyText(txt,'Nakopya na');
 };
 render();
