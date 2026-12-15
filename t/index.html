@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TABI · Code mo</title>
+<script>
+/* TABI code links: https://tabi.ph/t#<code>. The code is the part after '#', which browsers never send to
+   the server. This page reads it, then removes it from the address bar right away, before anything else
+   loads. No analytics on this page, on purpose. Nothing here sends the code anywhere. */
+window.TABI_CODE = (function () {
+  var h = (location.hash || '').slice(1), q = (location.search.match(/[?&]c=([A-Za-z0-9_-]+)/) || [])[1] || '';
+  var c = (h || q).replace(/[^A-Za-z0-9_-]/g, '');
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  return c.length > 40 ? c : '';
+})();
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+.wrap{max-width:460px;margin:0 auto;padding:56px 20px 40px;text-align:center}
+.card{background:#14213D;color:#fff;border-radius:22px;padding:26px 20px;margin:22px 0;border:2px solid #D4A72C}
+.card h1{color:#fff;margin:6px 0 8px;font-size:26px}
+.card p{color:#C9CFDB;margin:0}
+.kick{color:#FFC531;font-weight:800;letter-spacing:1.5px;font-size:12px}
+.big{display:block;background:#FFC531;color:#14213D;font-weight:800;font-size:18px;border-radius:16px;padding:16px;text-decoration:none;margin-top:18px}
+.sec{display:block;width:100%;background:#fff;color:#14213D;font:700 15px "Plus Jakarta Sans",sans-serif;border:1px solid #D9D5CA;border-radius:16px;padding:14px;margin-top:10px;cursor:pointer}
+.steps{text-align:left;color:#4A5468;font-size:15px;line-height:1.55;margin-top:22px}
+.steps b{color:#14213D}
+.en{color:#6B7280;font-size:13px;margin-top:4px}
+.ok{color:#1F6B3A;font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#FFC531"/><path d="M25 75V51C25 35 32 29 44 29" stroke="#14213D" stroke-width="11" stroke-linecap="round" fill="none"/><circle cx="66" cy="29" r="7" fill="#14213D"/></svg>
+
+  <section id="has" class="hide">
+    <div class="card">
+      <div class="kick">TABI CODE</div>
+      <h1>May code ka para sa TABI!</h1>
+      <p>Bubuksan ito sa app para makita ang badge mo.</p>
+      <p class="en" lang="en" style="color:#C9CFDB">You have a TABI code. Open it in the app to see your badge.</p>
+      <a id="open" class="big" href="#">Buksan sa TABI</a>
+      <button id="copy" class="sec" type="button">Kopyahin ang code</button>
+      <div id="copied" class="ok" aria-live="polite"></div>
+    </div>
+    <div class="steps">
+      <p><b>Kapag hindi bumukas ang TABI:</b></p>
+      <p>1. Siguraduhing naka-install ang TABI sa phone na ito.<br>
+         2. Pindutin ang <b>Kopyahin ang code</b>.<br>
+         3. Sa TABI: <b>i</b> (About) → <b>May code ka?</b> → <b>I-paste</b> → <b>I-check ang code</b>.</p>
+      <p class="en" lang="en">If TABI doesn't open: make sure TABI is installed, tap "Kopyahin ang code", then in TABI go to About → Have a code? → Paste → Check the code.</p>
+      <p style="margin-top:14px">Sa phone mo lang sinusuri ang code. Walang ipinapadala kahit saan, kahit sa page na ito.</p>
+    </div>
+  </section>
+
+  <section id="none" class="hide">
+    <h1 style="margin:20px 0 8px">Walang code sa link na ito.</h1>
+    <p>Baka naputol ang link nang kopyahin. Buksan ulit ang buong link mula sa message.</p>
+    <p class="meta" lang="en">This link has no code. It may have been cut off when copied; open the full link from the message again.</p>
+    <div class="cta" style="justify-content:center;margin-top:24px"><a class="btn primary" href="/">Pumunta sa home</a></div>
+  </section>
+</main>
+<script>
+(function () {
+  var c = window.TABI_CODE;
+  document.getElementById(c ? 'has' : 'none').className = '';
+  if (!c) return;
+  var play = 'https://play.google.com/store/apps/details?id=ph.tabi.app';
+  // Opens TABI even from in-app browsers (Messenger, Facebook), which don't open apps from plain links.
+  document.getElementById('open').href = 'intent://tabi.ph/t?c=' + c +
+    '#Intent;scheme=https;package=ph.tabi.app;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+  document.getElementById('copy').onclick = function () {
+    var done = function () { document.getElementById('copied').textContent = 'Nakopya na ✓ I-paste sa TABI → May code ka?'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(c).then(done, fallback);
+    } else fallback();
+    function fallback() {
+      var t = document.createElement('textarea'); t.value = c; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); done(); } catch (e) {}
+      document.body.removeChild(t);
+    }
+  };
+})();
+</script>
+</body>
+</html>
