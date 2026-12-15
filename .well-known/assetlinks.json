@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "ph.tabi.app",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_APP_SIGNING_KEY_SHA256_FROM_PLAY_CONSOLE"
+        "45:18:2B:72:49:F7:E9:93:80:37:5F:E3:D9:F3:E7:78:D8:EE:04:97:03:B8:E5:00:F2:C2:90:9A:71:A9:FD:43",
+        "AC:9B:11:03:4D:0B:C0:9E:9C:E0:1E:8D:05:E4:03:43:91:37:CE:12:70:45:C8:9E:6D:6D:14:20:49:56:7E:5A"
       ]
     }
   }
