@@ -1,0 +1,27 @@
+FOUNDER BIO (ENGLISH)
+
+Benjamin "Benjie" S. Baraquel Jr. is the founder of TABI, a commuter alarm app built for the way Filipinos travel.
+
+The idea started on the bus. From 2014 to 2017, Benjie was a working student at STI in Bonifacio Global City. His last class ended around 9:30 in the evening, the ride home to Imus, Cavite was long, and work started early the next day. He often fell asleep on the bus and woke up past his stop, some nights as far as Dasmariñas. Years later, while waiting at a hospital, he remembered those nights and asked himself why there wasn't a simple, reliable app to keep commuters like him from missing their stop.
+
+TABI is his answer. It wakes riders before their stop, even on a locked, silent or Do Not Disturb phone, then guides them on foot to the exact spot. Its name comes from "Dyan lang po sa tabi," what Filipinos say to the driver when they want to get off. Its promise: gigisingin ka na, ihahatid ka pa.
+
+Benjie brings more than 25 years in IT to the project, in software development, systems analysis and systems support. He builds TABI on his own time.
+
+He has shaped TABI through dozens of test builds and real jeep, bus, car and walking trips, with a privacy-first design: locations stay on the phone. Before launch, it was tested on real commutes by its Founding Testers, among them students of his alma mater, STI Global City. In December 2026 he returned to the same campus as a guest speaker at STI College Global City's College Fair and Symposium 2026, "Beyond Today, Into Tomorrow". TABI launches free on Google Play on January 3, 2027.
+
+
+FOUNDER BIO (FILIPINO)
+
+Si Benjamin "Benjie" S. Baraquel Jr. ang gumawa ng TABI, isang commuter alarm app na para sa paraan ng pagbiyahe ng mga Pilipino.
+
+Nagsimula ang ideya sa bus. Mula 2014 hanggang 2017, working student si Benjie sa STI sa Bonifacio Global City. Mga 9:30 ng gabi natatapos ang huling klase niya, mahaba ang biyahe pauwi ng Imus, Cavite, at maaga pa ang trabaho kinabukasan. Madalas siyang makatulog sa bus at magising na lampas na sa babaan, minsan hanggang Dasmariñas. Makalipas ang ilang taon, habang naghihintay sa ospital, naalala niya ang mga gabing iyon at tinanong ang sarili kung bakit walang simple at maaasahang app para hindi na lumampas ang mga commuter na tulad niya.
+
+Ang TABI ang sagot niya. Ginigising nito ang commuter bago ang babaan, kahit naka-lock, naka-silent o naka-Do Not Disturb ang phone, at ituturo pa hanggang sa mismong stop. Galing ang pangalan sa "Dyan lang po sa tabi," ang sinasabi natin sa driver kapag bababa na. Ang pangako: gigisingin ka na, ihahatid ka pa.
+
+May mahigit 25 taon na karanasan si Benjie sa IT, sa software development, systems analysis at systems support. Sa sarili niyang oras niya binubuo ang TABI.
+
+Hinubog niya ang TABI sa dose-dosenang test build at totoong biyahe sa jeep, bus, kotse at paglalakad, na privacy ang inuuna: nasa phone lang ang lokasyon. Bago ang launch, sinubukan ito sa totoong biyahe ng mga Founding Tester nito, kasama ang mga estudyante ng alma mater niya, ang STI Global City. Noong Disyembre 2026, bumalik siya sa parehong campus bilang guest speaker sa College Fair and Symposium 2026 ng STI College Global City, "Beyond Today, Into Tomorrow". Ilulunsad nang libre ang TABI sa Google Play sa Enero 3, 2027.
+
+Photos: founder-2017.jpg (2017, at the back of a bus on the way to STI Global. Years before TABI, this was the ride that started it.)
+founder-2026.jpg (2026, on the bus again. Same kind of ride, now with TABI on the phone.)
