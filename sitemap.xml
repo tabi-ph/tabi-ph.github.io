@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://tabi.ph/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/en/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/en/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/kuwento/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/kuwento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/en/kuwento/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/en/kuwento/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/kuwento/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/en/kuwento/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/press/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/press/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/en/press/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/en/press/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/press/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/en/press/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/gabay/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/gabay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/gabay/en/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/gabay/en/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/gabay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/gabay/en/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/panoorin/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://tabi.ph/privacy/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://tabi.ph/testers/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+</urlset>
