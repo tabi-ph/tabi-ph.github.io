@@ -60,4 +60,16 @@
     <loc>https://tabi.ph/testers/</loc>
     <lastmod>2026-12-25</lastmod>
   </url>
+  <url>
+    <loc>https://tabi.ph/help/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/en/help/"/>
+  </url>
+  <url>
+    <loc>https://tabi.ph/en/help/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="fil" href="https://tabi.ph/help/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://tabi.ph/en/help/"/>
+  </url>
 </urlset>
